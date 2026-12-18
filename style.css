@@ -1,0 +1,266 @@
+
+/* GENERAL SETTINGS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Trebuchet MS', Arial, sans-serif;
+    background: linear-gradient(135deg, #141e30, #243b55);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    color: white;
+    transition: background 0.8s ease;
+}
+
+/* WEATHER BACKGROUNDS */
+
+body.sunny {
+    background: linear-gradient(135deg, #f6d365, #fda085);
+}
+
+body.cloudy {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+body.rainy {
+    background: linear-gradient(135deg, #314755, #26a0da);
+}
+
+body.stormy {
+    background: linear-gradient(135deg, #232526, #414345);
+}
+
+body.snowy {
+    background: linear-gradient(135deg, #83a4d4, #b6fbff);
+}
+
+body.misty {
+    background: linear-gradient(135deg, #606c88, #3f4c6b);
+}
+
+/* MAIN DASHBOARD */
+
+.weather-container {
+    width: 100%;
+    max-width: 800px;
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(15px);
+    padding: 35px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* MAIN HEADING */
+
+.weather-container > h1 {
+    margin-bottom: 30px;
+    color: #ffd166;
+    font-size: 34px;
+    font-family: 'Trebuchet MS', sans-serif;
+    letter-spacing: 1px;
+}
+
+/* SEARCH BOX */
+
+.search-box {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 14px;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-radius: 10px;
+    outline: none;
+    font-size: 16px;
+    font-family: inherit;
+}
+
+.search-box input:focus {
+    border-color: #ffd166;
+}
+
+.search-box button {
+    padding: 14px 25px;
+    border: none;
+    border-radius: 10px;
+    background: #ff9f1c;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.search-box button:hover {
+    background: #f77f00;
+    transform: scale(1.04);
+}
+
+/* LOADING AND ERROR */
+
+#loading {
+    margin: 15px;
+    color: #90e0ef;
+    font-weight: bold;
+}
+
+#errorMessage {
+    color: #ffcccc;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+/* CURRENT WEATHER */
+
+.weather-info {
+    margin-bottom: 35px;
+}
+
+#cityName {
+    font-size: 27px;
+    color: #ffffff;
+}
+
+#weatherIcon img {
+    width: 110px;
+}
+
+#temperature {
+    font-size: 55px;
+    margin: 10px;
+    color: #ffd166;
+    font-weight: bold;
+}
+
+#description {
+    font-size: 20px;
+    text-transform: capitalize;
+    color: #ffffff;
+}
+
+/* WEATHER DETAILS */
+
+.weather-details {
+    display: flex;
+    justify-content: space-around;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.detail {
+    background: rgba(255, 255, 255, 0.22);
+    padding: 20px 12px;
+    border-radius: 15px;
+    flex: 1;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: transform 0.3s;
+}
+
+.detail:hover {
+    transform: translateY(-5px);
+}
+
+.detail h3 {
+    font-size: 15px;
+    margin-bottom: 12px;
+    color: #ffe29a;
+}
+
+.detail p {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* FIVE-DAY FORECAST */
+
+.forecast-section h2 {
+    margin-bottom: 22px;
+    color: #ffd166;
+    font-size: 25px;
+}
+
+#forecastContainer {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+}
+
+.forecast-card {
+    background: rgba(255, 255, 255, 0.22);
+    padding: 15px 8px;
+    border-radius: 15px;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: transform 0.3s, background 0.3s;
+}
+
+.forecast-card:hover {
+    transform: translateY(-6px);
+    background: rgba(255, 255, 255, 0.32);
+}
+
+.forecast-card h3 {
+    font-size: 16px;
+    color: #ffe29a;
+}
+
+.forecast-card img {
+    width: 65px;
+}
+
+.forecast-card h2 {
+    font-size: 21px;
+    margin: 5px 0;
+    color: #ffffff;
+}
+
+.forecast-card p {
+    font-size: 13px;
+    color: #ffffff;
+}
+
+/* MOBILE RESPONSIVE DESIGN */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .weather-container {
+        padding: 20px;
+    }
+
+    .weather-container > h1 {
+        font-size: 26px;
+    }
+
+    .weather-details {
+        flex-direction: column;
+    }
+
+    #forecastContainer {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
+
+    #temperature {
+        font-size: 45px;
+    }
+}

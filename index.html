@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Weather Dashboard</title>
+
+    <!-- Connect CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="weather-container">
+
+        <h1>Live Weather Dashboard</h1>
+
+        <!-- City Search -->
+        <div class="search-box">
+            <input
+                type="text"
+                id="cityInput"
+                placeholder="Enter city name"
+            >
+            <button id="searchBtn">Search</button>
+        </div>
+
+        <!-- Weather Information -->
+         <div id="loading" style="display: none;">
+    Loading weather data...
+</div>
+        <div class="weather-info">
+
+            <h2 id="cityName">City Name</h2>
+
+            <div id="weatherIcon">🌤️</div>
+
+            <h1 id="temperature">--°C</h1>
+
+            <p id="description">Weather Condition</p>
+
+            <!-- Weather Details -->
+            <div class="weather-details">
+
+                <div class="detail">
+                    <h3>Humidity</h3>
+                    <p id="humidity">--%</p>
+                </div>
+
+                <div class="detail">
+                    <h3>Wind Speed</h3>
+                    <p id="windSpeed">-- m/s</p>
+                </div>
+
+                <div class="detail">
+                    <h3>Pressure</h3>
+                    <p id="pressure">-- hPa</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Forecast Section -->
+        <div class="forecast-section">
+
+            <h2>5-Day Forecast</h2>
+
+            <div id="forecastContainer">
+                <!-- Forecast cards will appear here -->
+            </div>
+
+        </div>
+
+        <p id="errorMessage"></p>
+
+    </div>
+
+    <!-- Connect JavaScript file -->
+    <script src="script.js"></script>
+
+</body>
+</html>
